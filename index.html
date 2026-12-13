@@ -103,6 +103,7 @@
 <body>
   <main class="card">
     <h1>🏐 @voley_femenino_bot</h1>
+    <input id="fecha" type="date" style="width:100%;padding:11px 12px;border-radius:15px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:var(--text);margin-bottom:12px" />
     <div class="row">
       <input id="eqA" type="text" value="Italia" placeholder="Equipo A" />
       <input id="eqB" type="text" value="Brasil" placeholder="Equipo B" />
@@ -178,7 +179,7 @@
       const pGan = Math.max(probA, probB);
 
       document.getElementById("out").innerHTML = `
-        <div class="winner">${gan} (${(pGan * 100).toFixed(1)}%)</div>
+        <div class="detail" style="margin:0 0 8px">${new Date(document.getElementById("fecha").value+"T12:00:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})}</div><div class="winner">${gan} (${(pGan * 100).toFixed(1)}%)</div>
         <div class="stakes">
           <div class="stake-box"><span>$1 (-0.9%)</span><strong>${fmtGan(gananciaNeta(pGan, 1))}</strong></div>
           <div class="stake-box"><span>$5 (-0.9%)</span><strong>${fmtGan(gananciaNeta(pGan, 5))}</strong></div>
@@ -191,6 +192,7 @@
       `;
     }
 
+    document.getElementById("fecha").value=new Date().toISOString().slice(0,10);
     predecir();
   </script>
 </body>
